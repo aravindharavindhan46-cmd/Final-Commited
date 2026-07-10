@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TemplateVault — Every Template in One Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0F0F14;
+    --surface:   #16161F;
+    --card:      #1C1C2A;
+    --card-hover:#22223A;
+    --border:    #2A2A40;
+    --indigo:    #6C63FF;
+    --indigo-dim:#3D3880;
+    --mint:      #00E5B0;
+    --rose:      #FF5FA3;
+    --amber:     #FFBE4A;
+    --sky:       #38BEFF;
+    --text:      #E8E6F0;
+    --text-dim:  #8885A4;
+    --text-faint:#50505A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    background: rgba(15,15,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--mint); }
+  .nav-actions { display: flex; gap: .75rem; align-items: center; }
+  .nav-search {
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .4rem .8rem;
+    width: 220px;
+  }
+  .nav-search svg { color: var(--text-dim); flex-shrink: 0; }
+  .nav-search input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: inherit; font-size: .875rem;
+    width: 100%;
+  }
+  .nav-search input::placeholder { color: var(--text-faint); }
+  .btn-nav {
+    background: var(--indigo); color: #fff;
+    border: none; border-radius: 8px;
+    padding: .45rem 1rem; font-family: inherit; font-size: .875rem;
+    font-weight: 500; cursor: pointer; transition: background .2s;
+  }
+  .btn-nav:hover { background: #5a52e0; }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    padding: 120px 2rem 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse at top, rgba(108,99,255,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,229,176,.08);
+    border: 1px solid rgba(0,229,176,.25);
+    border-radius: 100px;
+    padding: .3rem .9rem;
+    font-size: .78rem; font-weight: 500;
+    color: var(--mint); letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--mint);
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .4; transform: scale(.7); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    max-width: 760px; margin: 0 auto 1.25rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--indigo), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-dim);
+    max-width: 520px; margin: 0 auto 2.5rem;
+    line-height: 1.65;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: .5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--text);
+    display: block;
+  }
+  .stat-label { font-size: .78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ── LAYOUT ──────────────────────────────────────────── */
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────────── */
+  .sidebar {
+    position: sticky; top: 76px;
+    padding: 1.5rem 1rem 1.5rem 0;
+  }
+  .sidebar-label {
+    font-size: .72rem; font-weight: 600; color: var(--text-faint);
+    text-transform: uppercase; letter-spacing: .1em;
+    margin-bottom: .75rem; padding-left: .5rem;
+  }
+  .cat-list { list-style: none; display: flex; flex-direction: column; gap: .15rem; }
+  .cat-item a {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .875rem;
+    color: var(--text-dim);
+    transition: all .18s;
+  }
+  .cat-item a:hover, .cat-item a.active {
+    background: var(--card);
+    color: var(--text);
+  }
+  .cat-item a.active { color: var(--indigo); }
+  .cat-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .cat-count {
+    margin-left: auto;
+    font-size: .72rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: .05rem .45rem;
+    color: var(--text-faint);
+  }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────── */
+  .main { padding: 1.5rem 0 0 2rem; border-left: 1px solid var(--border); }
+
+  .section { margin-bottom: 3.5rem; }
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .section-title-row { display: flex; align-items: center; gap: .75rem; }
+  .section-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 1.1rem; font-weight: 600; color: var(--text);
+    letter-spacing: -.01em;
+  }
+  .section-sub { font-size: .8rem; color: var(--text-dim); margin-top: .1rem; }
+  .section-see-all {
+    font-size: .8rem; color: var(--indigo);
+    text-decoration: none; font-weight: 500;
+    opacity: .8;
+    transition: opacity .15s;
+  }
+  .section-see-all:hover { opacity: 1; }
+
+  /* ── CARD GRID ───────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .card-grid.wide {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .22s, border-color .22s, box-shadow .22s;
+    position: relative;
+    group: true;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(108,99,255,.45);
+    box-shadow: 0 12px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(108,99,255,.18);
+  }
+  .card-preview {
+    height: 130px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-preview-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    transition: transform .3s;
+  }
+  .card:hover .card-preview-inner { transform: scale(1.08); }
+
+  /* Preview colour themes per category */
+  .prev-resume      { background: linear-gradient(135deg, #1a1030 0%, #2d1b5e 100%); }
+  .prev-business    { background: linear-gradient(135deg, #0a1828 0%, #1b3a6b 100%); }
+  .prev-marketing   { background: linear-gradient(135deg, #1a0a1a 0%, #5a1a4e 100%); }
+  .prev-finance     { background: linear-gradient(135deg, #0a1a10 0%, #1a4a2a 100%); }
+  .prev-project     { background: linear-gradient(135deg, #1a1010 0%, #4a2010 100%); }
+  .prev-email       { background: linear-gradient(135deg, #0a1828 0%, #0a3a4a 100%); }
+  .prev-legal       { background: linear-gradient(135deg, #141414 0%, #282828 100%); }
+  .prev-education   { background: linear-gradient(135deg, #0a1a18 0%, #1a3a38 100%); }
+  .prev-social      { background: linear-gradient(135deg, #1a0a1a 0%, #3a0a5a 100%); }
+  .prev-tech        { background: linear-gradient(135deg, #0a0a1a 0%, #1a1a5a 100%); }
+  .prev-hr          { background: linear-gradient(135deg, #1a0a0a 0%, #5a1a28 100%); }
+  .prev-design      { background: linear-gradient(135deg, #0a1818 0%, #1a3840 100%); }
+
+  /* Mini document lines decoration */
+  .mini-doc {
+    width: 80px; height: 100px;
+    background: rgba(255,255,255,.06);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 10px 8px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .mini-doc-line {
+    height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.15);
+  }
+  .mini-doc-line.thick { height: 6px; background: rgba(255,255,255,.25); }
+  .mini-doc-line.short { width: 60%; }
+  .mini-doc-line.xshort { width: 40%; }
+
+  /* Card glint on hover */
+  .card::after {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.04), transparent);
+    transform: skewX(-20deg);
+    transition: left .5s;
+  }
+  .card:hover::after { left: 160%; }
+
+  .card-body { padding: 1rem; }
+  .card-name {
+    font-size: .875rem; font-weight: 600;
+    color: var(--text); margin-bottom: .25rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card-meta {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .75rem; color: var(--text-dim);
+  }
+  .card-tag {
+    display: inline-block;
+    background: rgba(108,99,255,.12);
+    border: 1px solid rgba(108,99,255,.22);
+    color: #9d97ff;
+    border-radius: 4px; padding: .1rem .4rem;
+    font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .card-tag.free {
+    background: rgba(0,229,176,.1);
+    border-color: rgba(0,229,176,.25);
+    color: var(--mint);
+  }
+  .card-tag.hot {
+    background: rgba(255,95,163,.1);
+    border-color: rgba(255,95,163,.25);
+    color: var(--rose);
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: .6rem;
+  }
+  .card-uses { font-size: .72rem; color: var(--text-faint); }
+  .card-dl {
+    display: flex; align-items: center; gap: .3rem;
+    background: var(--indigo);
+    color: #fff; border: none; border-radius: 6px;
+    padding: .3rem .65rem; font-size: .72rem; font-weight: 500;
+    font-family: inherit; cursor: pointer;
+    transition: background .15s;
+    opacity: 0; transform: translateY(4px);
+    transition: opacity .2s, transform .2s, background .15s;
+  }
+  .card:hover .card-dl { opacity: 1; transform: translateY(0); }
+  .card-dl:hover { background: #5a52e0; }
+
+  /* ── FEATURED BANNER ──────────────────────────────────── */
+  .featured-banner {
+    background: linear-gradient(135deg, var(--indigo-dim) 0%, #1c1c4a 60%, var(--card) 100%);
+    border: 1px solid rgba(108,99,255,.35);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .featured-banner::before {
+    content: '';
+    position: absolute; right: -60px; top: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .featured-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    margin-bottom: .4rem; letter-spacing: -.02em;
+  }
+  .featured-info p { font-size: .875rem; color: var(--text-dim); max-width: 380px; line-height: 1.6; }
+  .featured-cta {
+    display: flex; gap: .75rem; align-items: center; flex-shrink: 0;
+  }
+  .btn-primary {
+    background: var(--mint); color: #0a1a14;
+    border: none; border-radius: 10px;
+    padding: .65rem 1.4rem; font-family: inherit;
+    font-size: .875rem; font-weight: 600; cursor: pointer;
+    transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: #00cfA0; transform: scale(1.03); }
+  .btn-ghost {
+    background: transparent; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: .65rem 1.2rem; font-family: inherit;
+    font-size: .875rem; font-weight: 500; cursor: pointer;
+    transition: border-color .2s, color .2s;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { border-color: var(--text-dim); color: var(--text); }
+
+  /* ── FILTER BAR ───────────────────────────────────────── */
+  .filter-bar {
+    display: flex; align-items: center; gap: .5rem;
+    margin-bottom: 1.75rem; flex-wrap: wrap;
+  }
+  .filter-chip {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: .35rem .85rem;
+    font-size: .8rem; color: var(--text-dim); cursor: pointer;
+    transition: all .15s; user-select: none;
+    font-family: inherit;
+  }
+  .filter-chip:hover { border-color: var(--text-dim); color: var(--text); }
+  .filter-chip.active {
+    background: var(--indigo); border-color: var(--indigo);
+    color: #fff;
+  }
+
+  /* ── POPULAR TAGS ─────────────────────────────────────── */
+  .tags-row {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-bottom: 2rem;
+  }
+  .tag-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: .3rem .85rem;
+    font-size: .78rem; color: var(--text-dim);
+    cursor: pointer; transition: all .15s;
+  }
+  .tag-pill:hover {
+    border-color: var(--indigo);
+    color: var(--text);
+    background: rgba(108,99,255,.07);
+  }
+
+  /* ── SCROLLBAR ────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2rem;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: .8rem;
+  }
+  footer span { color: var(--indigo); }
+
+  /* ── RESPONSIVE ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 1.5rem 0 0; border-left: none; }
+    .featured-banner { flex-direction: column; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-search { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card::after { display: none; }
+    .hero-eyebrow-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Template<span>Vault</span></div>
+  <div class="nav-actions">
+    <div class="nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search templates…">
+    </div>
+    <button class="btn-nav">Upload Template</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    750+ Ready-to-use Templates
+  </div>
+  <h1>Every Template,<br><em>One Place.</em></h1>
+  <p class="hero-sub">From resumes to legal contracts, pitch decks to email sequences — find, customize, and download professional templates instantly.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">750+</span><span class="stat-label">Templates</span></div>
+    <div class="stat"><span class="stat-num">24</span><span class="stat-label">Categories</span></div>
+    <div class="stat"><span class="stat-num">180k+</span><span class="stat-label">Downloads</span></div>
+    <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Core Access</span></div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Categories</div>
+    <ul class="cat-list">
+      <li class="cat-item"><a href="#resume" class="active"><span class="cat-dot" style="background:#6C63FF"></span>Resume & CV<span class="cat-count">68</span></a></li>
+      <li class="cat-item"><a href="#business"><span class="cat-dot" style="background:#38BEFF"></span>Business Plans<span class="cat-count">52</span></a></li>
+      <li class="cat-item"><a href="#marketing"><span class="cat-dot" style="background:#FF5FA3"></span>Marketing<span class="cat-count">94</span></a></li>
+      <li class="cat-item"><a href="#finance"><span class="cat-dot" style="background:#00E5B0"></span>Finance<span class="cat-count">47</span></a></li>
+      <li class="cat-item"><a href="#project"><span class="cat-dot" style="background:#FFBE4A"></span>Project Mgmt<span class="cat-count">61</span></a></li>
+      <li class="cat-item"><a href="#email"><span class="cat-dot" style="background:#38BEFF"></span>Email<span class="cat-count">88</span></a></li>
+      <li class="cat-item"><a href="#legal"><span class="cat-dot" style="background:#8885A4"></span>Legal<span class="cat-count">35</span></a></li>
+      <li class="cat-item"><a href="#education"><span class="cat-dot" style="background:#00E5B0"></span>Education<span class="cat-count">43</span></a></li>
+      <li class="cat-item"><a href="#social"><span class="cat-dot" style="background:#FF5FA3"></span>Social Media<span class="cat-count">72</span></a></li>
+      <li class="cat-item"><a href="#tech"><span class="cat-dot" style="background:#6C63FF"></span>Tech / Dev<span class="cat-count">58</span></a></li>
+      <li class="cat-item"><a href="#hr"><span class="cat-dot" style="background:#FFBE4A"></span>HR & Hiring<span class="cat-count">39</span></a></li>
+      <li class="cat-item"><a href="#design"><span class="cat-dot" style="background:#38BEFF"></span>Design Briefs<span class="cat-count">29</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- FEATURED BANNER -->
+    <div class="featured-banner">
+      <div class="featured-info">
+        <h2>✦ Pro Bundle — All Templates Unlocked</h2>
+        <p>Get instant access to every premium template: ATS-optimized resumes, investor-ready pitch decks, legal contracts, and 700+ more.</p>
+      </div>
+      <div class="featured-cta">
+        <button class="btn-primary">Get Pro Access</button>
+        <button class="btn-ghost">See What's Included</button>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-chip active">All</button>
+      <button class="filter-chip">Free</button>
+      <button class="filter-chip">Most Popular</button>
+      <button class="filter-chip">Newest</button>
+      <button class="filter-chip">Word (.docx)</button>
+      <button class="filter-chip">Google Docs</button>
+      <button class="filter-chip">PDF</button>
+      <button class="filter-chip">Excel</button>
+      <button class="filter-chip">Notion</button>
+    </div>
+
+    <!-- POPULAR TAGS -->
+    <div class="tags-row">
+      <span class="tag-pill">#ats-friendly</span>
+      <span class="tag-pill">#one-page</span>
+      <span class="tag-pill">#startup</span>
+      <span class="tag-pill">#saas</span>
+      <span class="tag-pill">#cold-email</span>
+      <span class="tag-pill">#invoice</span>
+      <span class="tag-pill">#nda</span>
+      <span class="tag-pill">#lesson-plan</span>
+      <span class="tag-pill">#sprint-planning</span>
+      <span class="tag-pill">#linkedin</span>
+      <span class="tag-pill">#pitch-deck</span>
+      <span class="tag-pill">#budget</span>
+    </div>
+
+    <!-- RESUME SECTION -->
+    <section class="section" id="resume">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(108,99,255,.15)">📄</div>
+          <div>
+            <div class="section-title">Resume & CV</div>
+            <div class="section-sub">ATS-friendly, recruiter-tested formats</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 68 →</a>
+      </div>
+      <div class="card-grid">
+        <!-- card -->
+        <div class="card">
+          <div class="card-preview prev-resume">
+            <div class="card-preview-inner">
+              <div class="mini-doc">
+                <div class="mini-doc-line thick"></div>
+                <div class="mini-doc-line short"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line xshort"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line short"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line xshort"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Clean Modern Resume</div>
+            <div class="card-meta"><span class="card-tag free">Free</span><span>Word & PDF</span></div>
+            <div class="card-footer">
+              <span class="card-uses">12.4k uses</span>
+              <button class="card-dl">↓ Use</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-preview prev-resume">
+            <div class="card-preview-inner">
+              <div class="mini-doc" style="border-left: 3px solid rgba(108,99,255,.5)">
+                <div class="mini-doc-line thick"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line short"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line xshort"></div>
+                <div class="mini-doc-line short"></div>
+                <div class="mini-doc-line"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Executive CV — Two Column</div>
+            <div class="card-meta"><span class="card-tag">Pro</span><span>Word & Google Docs</span></div>
+            <div class="card-footer"><span class="card-uses">8.1k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-preview prev-resume">
+            <div class="card-preview-inner">
+              <div class="mini-doc">
+                <div class="mini-doc-line thick" style="background:rgba(0,229,176,.3)"></div>
+                <div class="mini-doc-line short"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line xshort"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line short"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Tech / SWE Resume</div>
+            <div class="card-meta"><span class="card-tag free">Free</span><span>LaTeX & Word</span></div>
+            <div class="card-footer"><span class="card-uses">21.3k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-preview prev-resume">
+            <div class="card-preview-inner">
+              <div class="mini-doc" style="border-top: 2px solid rgba(255,95,163,.4)">
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line thick"></div>
+                <div class="mini-doc-line short"></div>
+                <div class="mini-doc-line"></div>
+                <div class="mini-doc-line xshort"></div>
+                <div class="mini-doc-line short"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Creative Portfolio CV</div>
+            <div class="card-meta"><span class="card-tag hot">Hot</span><span>PDF & Figma</span></div>
+            <div class="card-footer"><span class="card-uses">6.9k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS SECTION -->
+    <section class="section" id="business">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(56,190,255,.12)">💼</div>
+          <div>
+            <div class="section-title">Business Plans</div>
+            <div class="section-sub">From lean startup canvas to full investor decks</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 52 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-preview prev-business">
+            <div class="card-preview-inner">🏗️</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Business Plan — Full</div>
+            <div class="card-meta"><span class="card-tag free">Free</span><span>Word & PDF</span></div>
+            <div class="card-footer"><span class="card-uses">9.7k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-preview prev-business">
+            <div class="card-preview-inner">📊</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Startup Pitch Deck</div>
+            <div class="card-meta"><span class="card-tag hot">Hot</span><span>PowerPoint & Keynote</span></div>
+            <div class="card-footer"><span class="card-uses">14.2k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-preview prev-business">
+            <div class="card-preview-inner">🗺️</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Lean Canvas</div>
+            <div class="card-meta"><span class="card-tag free">Free</span><span>PDF & Notion</span></div>
+            <div class="card-footer"><span class="card-uses">7.5k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-preview prev-business">
+            <div class="card-preview-inner">📈</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Investor Update Memo</div>
+            <div class="card-meta"><span class="card-tag">Pro</span><span>Word & PDF</span></div>
+            <div class="card-footer"><span class="card-uses">3.4k uses</span><button class="card-dl">↓ Use</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETING SECTION -->
+    <section class="section" id="marketing">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(255,95,163,.12)">📣</div>
+          <div>
+            <div class="section-title">Marketing</div>
+            <div class="section-sub">Campaigns, briefs, calendars & playbooks</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 94 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="card-preview prev-marketing"><div class="card-preview-inner">📆</div></div><div class="card-body"><div class="card-name">Content Calendar</div><div class="card-meta"><span class="card-tag free">Free</span><span>Excel & Notion</span></div><div class="card-footer"><span class="card-uses">18.9k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-marketing"><div class="card-preview-inner">🎯</div></div><div class="card-body"><div class="card-name">Campaign Brief</div><div class="card-meta"><span class="card-tag">Pro</span><span>Word & PDF</span></div><div class="card-footer"><span class="card-uses">5.2k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-marketing"><div class="card-preview-inner">🧲</div></div><div class="card-body"><div class="card-name">Landing Page Copy</div><div class="card-meta"><span class="card-tag hot">Hot</span><span>Notion & Figma</span></div><div class="card-footer"><span class="card-uses">11.0k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-marketing"><div class="card-preview-inner">🗂️</div></div><div class="card-body"><div class="card-name">Brand Style Guide</div><div class="card-meta"><span class="card-tag">Pro</span><span>PDF & Figma</span></div><div class="card-footer"><span class="card-uses">4.3k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+      </div>
+    </section>
+
+    <!-- FINANCE SECTION -->
+    <section class="section" id="finance">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(0,229,176,.1)">💰</div>
+          <div>
+            <div class="section-title">Finance</div>
+            <div class="section-sub">Invoices, budgets, P&L, and financial models</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 47 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="card-preview prev-finance"><div class="card-preview-inner">🧾</div></div><div class="card-body"><div class="card-name">Professional Invoice</div><div class="card-meta"><span class="card-tag free">Free</span><span>Excel & PDF</span></div><div class="card-footer"><span class="card-uses">32.1k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-finance"><div class="card-preview-inner">📋</div></div><div class="card-body"><div class="card-name">Annual Budget Planner</div><div class="card-meta"><span class="card-tag">Pro</span><span>Excel & Sheets</span></div><div class="card-footer"><span class="card-uses">9.8k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-finance"><div class="card-preview-inner">📉</div></div><div class="card-body"><div class="card-name">3-Statement Model</div><div class="card-meta"><span class="card-tag">Pro</span><span>Excel</span></div><div class="card-footer"><span class="card-uses">4.1k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-finance"><div class="card-preview-inner">💳</div></div><div class="card-body"><div class="card-name">Expense Report</div><div class="card-meta"><span class="card-tag free">Free</span><span>Excel & PDF</span></div><div class="card-footer"><span class="card-uses">16.6k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+      </div>
+    </section>
+
+    <!-- EMAIL SECTION -->
+    <section class="section" id="email">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(56,190,255,.1)">✉️</div>
+          <div>
+            <div class="section-title">Email Templates</div>
+            <div class="section-sub">Cold outreach, follow-ups, newsletters & more</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 88 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="card-preview prev-email"><div class="card-preview-inner">📧</div></div><div class="card-body"><div class="card-name">Cold Outreach Email</div><div class="card-meta"><span class="card-tag free">Free</span><span>Plain Text & HTML</span></div><div class="card-footer"><span class="card-uses">27.5k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-email"><div class="card-preview-inner">🔁</div></div><div class="card-body"><div class="card-name">Follow-up Sequence (5-part)</div><div class="card-meta"><span class="card-tag hot">Hot</span><span>Notion & Docs</span></div><div class="card-footer"><span class="card-uses">10.3k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-email"><div class="card-preview-inner">📰</div></div><div class="card-body"><div class="card-name">Newsletter Layout</div><div class="card-meta"><span class="card-tag">Pro</span><span>HTML & Figma</span></div><div class="card-footer"><span class="card-uses">7.2k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-email"><div class="card-preview-inner">🤝</div></div><div class="card-body"><div class="card-name">Partnership Proposal Email</div><div class="card-meta"><span class="card-tag free">Free</span><span>Plain Text</span></div><div class="card-footer"><span class="card-uses">5.8k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+      </div>
+    </section>
+
+    <!-- LEGAL SECTION -->
+    <section class="section" id="legal">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(136,133,164,.1)">⚖️</div>
+          <div>
+            <div class="section-title">Legal</div>
+            <div class="section-sub">NDAs, contracts, terms, and agreements</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 35 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="card-preview prev-legal"><div class="card-preview-inner">🔒</div></div><div class="card-body"><div class="card-name">NDA — Mutual</div><div class="card-meta"><span class="card-tag free">Free</span><span>Word & PDF</span></div><div class="card-footer"><span class="card-uses">15.7k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-legal"><div class="card-preview-inner">📝</div></div><div class="card-body"><div class="card-name">Freelance Contract</div><div class="card-meta"><span class="card-tag">Pro</span><span>Word & PDF</span></div><div class="card-footer"><span class="card-uses">8.9k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-legal"><div class="card-preview-inner">🏢</div></div><div class="card-body"><div class="card-name">SaaS Terms of Service</div><div class="card-meta"><span class="card-tag">Pro</span><span>Word & Notion</span></div><div class="card-footer"><span class="card-uses">3.3k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-legal"><div class="card-preview-inner">🤝</div></div><div class="card-body"><div class="card-name">Service Agreement</div><div class="card-meta"><span class="card-tag free">Free</span><span>Word & PDF</span></div><div class="card-footer"><span class="card-uses">6.1k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+      </div>
+    </section>
+
+    <!-- PROJECT MGMT SECTION -->
+    <section class="section" id="project">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(255,190,74,.1)">🗂️</div>
+          <div>
+            <div class="section-title">Project Management</div>
+            <div class="section-sub">Sprints, roadmaps, trackers & retrospectives</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 61 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="card-preview prev-project"><div class="card-preview-inner">🗓️</div></div><div class="card-body"><div class="card-name">Sprint Planning Board</div><div class="card-meta"><span class="card-tag free">Free</span><span>Notion & Jira</span></div><div class="card-footer"><span class="card-uses">11.4k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-project"><div class="card-preview-inner">🛣️</div></div><div class="card-body"><div class="card-name">Product Roadmap</div><div class="card-meta"><span class="card-tag hot">Hot</span><span>Excel & Notion</span></div><div class="card-footer"><span class="card-uses">8.7k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-project"><div class="card-preview-inner">🔄</div></div><div class="card-body"><div class="card-name">Retrospective Template</div><div class="card-meta"><span class="card-tag free">Free</span><span>Miro & Notion</span></div><div class="card-footer"><span class="card-uses">6.2k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-project"><div class="card-preview-inner">📌</div></div><div class="card-body"><div class="card-name">Kanban Board</div><div class="card-meta"><span class="card-tag free">Free</span><span>Notion & Trello</span></div><div class="card-footer"><span class="card-uses">19.8k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+      </div>
+    </section>
+
+    <!-- SOCIAL MEDIA SECTION -->
+    <section class="section" id="social">
+      <div class="section-header">
+        <div class="section-title-row">
+          <div class="section-icon" style="background:rgba(255,95,163,.1)">📱</div>
+          <div>
+            <div class="section-title">Social Media</div>
+            <div class="section-sub">Post calendars, caption packs, and ad copy</div>
+          </div>
+        </div>
+        <a href="#" class="section-see-all">See all 72 →</a>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="card-preview prev-social"><div class="card-preview-inner">📲</div></div><div class="card-body"><div class="card-name">Instagram Caption Pack</div><div class="card-meta"><span class="card-tag free">Free</span><span>Notion & Docs</span></div><div class="card-footer"><span class="card-uses">23.1k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-social"><div class="card-preview-inner">💼</div></div><div class="card-body"><div class="card-name">LinkedIn Post Templates</div><div class="card-meta"><span class="card-tag hot">Hot</span><span>Notion</span></div><div class="card-footer"><span class="card-uses">17.4k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-social"><div class="card-preview-inner">🎬</div></div><div class="card-body"><div class="card-name">TikTok / Reel Script</div><div class="card-meta"><span class="card-tag">Pro</span><span>Notion & Docs</span></div><div class="card-footer"><span class="card-uses">9.0k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+        <div class="card"><div class="card-preview prev-social"><div class="card-preview-inner">🐦</div></div><div class="card-body"><div class="card-name">Twitter Thread Kit</div><div class="card-meta"><span class="card-tag free">Free</span><span>Notion</span></div><div class="card-footer"><span class="card-uses">12.3k uses</span><button class="card-dl">↓ Use</button></div></div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Built with care · <span>TemplateVault</span> · 750+ templates and growing · Free to use, always.
+</footer>
+
+<script>
+  // Filter chips toggle
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // Sidebar category highlight on scroll
+  const sections = document.querySelectorAll('.section[id]');
+  const catLinks = document.querySelectorAll('.cat-item a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        catLinks.forEach(l => l.classList.remove('active'));
+        const matching = document.querySelector(`.cat-item a[href="#${entry.target.id}"]`);
+        if (matching) matching.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth nav-search – simple live filter effect
+  const searchInput = document.querySelector('.nav-search input');
+  searchInput.addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+      const name = card.querySelector('.card-name')?.textContent.toLowerCase() || '';
+      card.style.opacity = (!q || name.includes(q)) ? '1' : '0.25';
+    });
+  });
+</script>
+</body>
+</html>
